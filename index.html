@@ -3,117 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>I'm sorry 💌</title>
+<title>For Maya 💌</title>
 <meta name="theme-color" content="#ffd6e0">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; overflow: hidden; }
+  html, body { height: 100%; }
   body {
     font-family: 'Quicksand', sans-serif;
     background: linear-gradient(160deg, #ffe3ea 0%, #ffd1dc 45%, #f9c6e0 100%);
     color: #6b2e46;
+    min-height: 100%;
     display: flex; align-items: center; justify-content: center;
-    position: relative;
+    overflow-x: hidden; position: relative;
+    padding: 20px 0;
   }
-  #hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .float-heart {
-    position: absolute; bottom: -40px; opacity: .7;
-    animation: rise linear forwards;
-  }
-  @keyframes rise {
-    to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
-  }
+  #hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .float-heart { position: absolute; bottom: -40px; opacity: .75; animation: rise linear forwards; }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+
+  /* flowers in the corners */
+  .flower { position: fixed; font-size: 46px; z-index: 1; pointer-events: none; animation: sway 3s ease-in-out infinite; }
+  .f1 { top: 8px; left: 8px; } .f2 { top: 8px; right: 8px; animation-delay: .6s; }
+  .f3 { bottom: 8px; left: 8px; animation-delay: 1.2s; } .f4 { bottom: 8px; right: 8px; animation-delay: 1.8s; }
+  @keyframes sway { 50% { transform: rotate(12deg) scale(1.08); } }
+
   .card {
     position: relative; z-index: 2;
     width: min(92vw, 420px);
-    background: rgba(255,255,255,.78);
+    background: rgba(255,255,255,.82);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     border-radius: 28px;
-    padding: 34px 26px 30px;
+    padding: 28px 22px 26px;
     text-align: center;
     box-shadow: 0 18px 50px rgba(214, 80, 120, .25);
   }
-  .screen { display: none; animation: fadeUp .7s ease both; }
+  .progress { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+  .progress span { width: 8px; height: 8px; border-radius: 50%; background: #f6c1d1; transition: all .3s; }
+  .progress span.on { background: #e2557f; width: 20px; border-radius: 5px; }
+
+  .screen { display: none; animation: fadeUp .6s ease both; }
   .screen.active { display: block; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .big-emoji { font-size: 74px; display: inline-block; animation: bob 2.4s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(-10px) rotate(-4deg); } }
-  h1 {
-    font-family: 'Dancing Script', cursive;
-    font-size: 44px; color: #d6456f; margin: 10px 0 8px; line-height: 1.1;
-  }
-  p { font-size: 17px; line-height: 1.6; margin: 10px 0; }
-  .letter p { opacity: 0; animation: fadeUp .8s ease forwards; }
+  h1 { font-family: 'Dancing Script', cursive; font-size: 40px; color: #d6456f; margin: 8px 0 6px; line-height: 1.15; }
+  p { font-size: 17px; line-height: 1.55; margin: 8px 0; }
+  .seq p, .seq .btn { opacity: 0; animation: fadeUp .8s ease forwards; }
+  .hint { font-size: 14px; opacity: .7; }
+  .reply { min-height: 26px; font-size: 16px; color: #c03a63; font-weight: 700; margin-top: 10px; }
+
   .btn {
-    font-family: inherit; font-weight: 600; font-size: 17px;
-    border: none; border-radius: 999px; padding: 13px 30px; cursor: pointer;
-    transition: transform .15s ease;
+    font-family: inherit; font-weight: 700; font-size: 16px;
+    border: none; border-radius: 999px; padding: 12px 24px; cursor: pointer;
+    transition: transform .15s ease, background .2s;
+    background: #e2557f; color: #fff; box-shadow: 0 8px 20px rgba(226,85,127,.35);
   }
-  .btn:active { transform: scale(.95); }
-  .btn-main { background: #e2557f; color: #fff; box-shadow: 0 8px 20px rgba(226,85,127,.35); margin-top: 18px; }
+  .btn:active { transform: scale(.94); }
+  .btn.alt { background: #fff; color: #d6456f; border: 2px solid #f3a6bd; box-shadow: none; }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .next { margin-top: 16px; display: none; }
+  .next.show { display: inline-block; animation: fadeUp .5s ease both; }
+
   .envelope { font-size: 90px; cursor: pointer; display: inline-block; animation: wiggle 1.6s ease-in-out infinite; }
   @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
-  .hint { font-size: 14px; opacity: .7; }
-  .choices { position: relative; height: 130px; margin-top: 20px; }
-  #yesBtn { background: #e2557f; color: #fff; box-shadow: 0 8px 20px rgba(226,85,127,.35);
-            position: absolute; left: 50%; top: 10px; transform: translateX(-110%); transition: transform .2s, font-size .2s, padding .2s; }
-  #noBtn { background: #fff; color: #d6456f; border: 2px solid #f3a6bd;
-           position: absolute; left: 50%; top: 10px; transform: translateX(10%); transition: left .25s, top .25s; }
-  #noMsg { min-height: 24px; font-size: 15px; color: #c03a63; font-weight: 600; }
-  .confetti { position: fixed; top: -20px; z-index: 5; pointer-events: none; animation: fall linear forwards; font-size: 22px; }
-  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
-  .pulse { animation: pulse 1.2s ease-in-out infinite; display: inline-block; font-size: 80px; }
-  @keyframes pulse { 50% { transform: scale(1.18); } }
+
+  /* ---------- CSS teddy bear ---------- */
+  .teddy { position: relative; width: 150px; height: 165px; margin: 0 auto 4px; animation: teddyBob 2.6s ease-in-out infinite; }
+  @keyframes teddyBob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+  .teddy .ear { position: absolute; top: 4px; width: 40px; height: 40px; background: #b07a52; border-radius: 50%; }
+  .teddy .ear::after { content: ''; position: absolute; inset: 9px; background: #e8b894; border-radius: 50%; }
+  .teddy .ear.l { left: 22px; } .teddy .ear.r { right: 22px; }
+  .teddy .head { position: absolute; top: 14px; left: 30px; width: 90px; height: 80px; background: #c18a5f; border-radius: 50%; z-index: 2; }
+  .teddy .eye { position: absolute; top: 28px; width: 10px; height: 12px; background: #3a2418; border-radius: 50%; animation: blink 4s infinite; }
+  .teddy .eye.l { left: 24px; } .teddy .eye.r { right: 24px; }
+  .teddy .eye::after { content: ''; position: absolute; top: 2px; left: 2px; width: 3px; height: 3px; background: #fff; border-radius: 50%; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  .teddy .blush { position: absolute; top: 44px; width: 14px; height: 8px; background: #ff9db5; border-radius: 50%; opacity: .8; }
+  .teddy .blush.l { left: 12px; } .teddy .blush.r { right: 12px; }
+  .teddy .muzzle { position: absolute; top: 40px; left: 28px; width: 34px; height: 26px; background: #e8b894; border-radius: 50%; }
+  .teddy .nose { position: absolute; top: 5px; left: 11px; width: 12px; height: 8px; background: #3a2418; border-radius: 50% 50% 60% 60%; }
+  .teddy .mouth { position: absolute; top: 13px; left: 10px; width: 14px; height: 7px; border-bottom: 2px solid #3a2418; border-radius: 0 0 50% 50%; }
+  .teddy.sad .mouth { top: 16px; border-bottom: none; border-top: 2px solid #3a2418; border-radius: 50% 50% 0 0; }
+  .teddy .tear { display: none; position: absolute; top: 42px; left: 22px; width: 6px; height: 10px; background: #7cc7ff; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: tear 1.6s ease-in infinite; }
+  .teddy.sad .tear { display: block; }
+  @keyframes tear { from { transform: translateY(0); opacity: 1; } to { transform: translateY(22px); opacity: 0; } }
+  .teddy .body { position: absolute; top: 82px; left: 35px; width: 80px; height: 75px; background: #c18a5f; border-radius: 45% 45% 40% 40%; }
+  .teddy .belly { position: absolute; top: 16px; left: 18px; width: 44px; height: 46px; background: #e8b894; border-radius: 50%; }
+  .teddy .arm { position: absolute; top: 92px; width: 26px; height: 46px; background: #b07a52; border-radius: 14px; z-index: 3; }
+  .teddy .arm.l { left: 26px; transform: rotate(35deg); }
+  .teddy .arm.r { right: 26px; transform: rotate(-35deg); transform-origin: top center; }
+  .teddy.wave .arm.r { animation: wave .6s ease-in-out infinite alternate; }
+  @keyframes wave { from { transform: rotate(-150deg); } to { transform: rotate(-110deg); } }
+  .teddy .foot { position: absolute; top: 140px; width: 32px; height: 24px; background: #b07a52; border-radius: 50%; }
+  .teddy .foot.l { left: 34px; } .teddy .foot.r { right: 34px; }
+  .teddy .heart { position: absolute; top: 102px; left: 57px; font-size: 34px; z-index: 4; animation: beat 1s ease-in-out infinite; }
+  @keyframes beat { 50% { transform: scale(1.2); } }
+  .teddy.dance { animation: dance .5s ease-in-out infinite alternate; }
+  @keyframes dance { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(8deg) translateY(-10px); } }
+
+  /* slider */
+  input[type=range] { width: 100%; margin-top: 18px; accent-color: #e2557f; height: 30px; }
+  .meter { font-size: 52px; margin-top: 6px; transition: transform .2s; }
+  .meter-label { font-weight: 700; color: #d6456f; font-size: 18px; min-height: 26px; }
+
+  /* runaway no */
+  .choices { position: relative; height: 140px; margin-top: 10px; }
+  #yesBtn { position: absolute; left: 50%; top: 14px; transform: translateX(-110%); transition: transform .2s; }
+  #noBtn  { position: absolute; left: 50%; top: 14px; transform: translateX(10%); transition: left .25s, top .25s; }
+
+  /* date options */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .opt { background: #fff; border: 2px solid #f3a6bd; border-radius: 18px; padding: 14px 6px; font-family: inherit; font-weight: 700; color: #d6456f; font-size: 15px; cursor: pointer; transition: transform .15s, background .2s; }
+  .opt .e { display: block; font-size: 32px; margin-bottom: 4px; }
+  .opt.picked { background: #ffe3ea; border-color: #e2557f; transform: scale(1.04); }
+
+  .ticket { margin: 16px auto 4px; border: 2px dashed #e2557f; border-radius: 16px; padding: 12px; background: #fff7f9; font-weight: 700; }
+  .ticket small { display: block; font-weight: 600; opacity: .7; margin-top: 4px; }
+
+  .confetti { position: fixed; top: -30px; z-index: 5; pointer-events: none; animation: fall linear forwards; font-size: 22px; }
+  @keyframes fall { to { transform: translateY(115vh) rotate(540deg); } }
+  .kiss { position: fixed; z-index: 6; pointer-events: none; font-size: 28px; animation: pop 1s ease-out forwards; }
+  @keyframes pop { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6) translateY(-40px); opacity: 0; } }
 </style>
 </head>
 <body>
 <div id="hearts"></div>
+<div class="flower f1">🌷</div><div class="flower f2">🌸</div><div class="flower f3">🌹</div><div class="flower f4">🌼</div>
 
 <main class="card">
-  <!-- Screen 1: envelope -->
-  <section class="screen active" id="s1">
-    <div class="envelope" onclick="go('s2')">💌</div>
+  <div class="progress" id="progress"></div>
+
+  <!-- 1. Envelope -->
+  <section class="screen active" data-step>
+    <div class="envelope" onclick="next()">💌</div>
     <h1>Hey Maya…</h1>
-    <p>I have something to tell you.</p>
-    <p class="hint">Tap the letter to open it</p>
+    <p>Someone sent you a little letter.</p>
+    <p class="hint">Tap the envelope to open it</p>
   </section>
 
-  <!-- Screen 2: apology -->
-  <section class="screen letter" id="s2">
-    <div class="big-emoji">🥺</div>
+  <!-- 2. Apology with sad teddy -->
+  <section class="screen seq" data-step>
+    <div class="teddy sad"></div>
     <h1>I'm so sorry</h1>
-    <p style="animation-delay:.3s">I know I upset you, and I hate that I did.</p>
-    <p style="animation-delay:1.1s">You mean the world to me, and you deserve so much better than how I acted.</p>
-    <p style="animation-delay:1.9s">I'm not making excuses. I'm going to listen more, think before I speak, and show you I mean it.</p>
-    <p style="animation-delay:2.7s">Every day is better with you in it. ❤️</p>
-    <button class="btn btn-main" style="opacity:0;animation:fadeUp .8s 3.4s ease forwards" onclick="go('s3')">I have one question…</button>
+    <p style="animation-delay:.3s">I know I upset you, and I really hate that I did.</p>
+    <p style="animation-delay:1.1s">You're the best part of my day, and you deserve so much better than how I acted.</p>
+    <p style="animation-delay:1.9s">No excuses. I'm going to listen more, think before I speak, and show you I mean it.</p>
+    <p style="animation-delay:2.7s">Even this teddy is crying because you're upset 🥺</p>
+    <button class="btn" style="animation-delay:3.3s" onclick="next()">Cheer him up? 🧸</button>
   </section>
 
-  <!-- Screen 3: question -->
-  <section class="screen" id="s3">
-    <div class="big-emoji">🧸</div>
+  <!-- 3. Flirty question 1 -->
+  <section class="screen" data-step>
+    <div class="teddy wave"></div>
+    <h1>Quick question…</h1>
+    <p>Do you know how cute you look, even when you're mad at me? 😳</p>
+    <div class="row">
+      <button class="btn" onclick="answer(this,'I knew it. Gorgeous AND smart 😍')">Obviously 💅</button>
+      <button class="btn alt" onclick="answer(this,'Well, now you do. You\'re literally the cutest 😘')">No? 🙈</button>
+    </div>
+    <p class="reply"></p>
+    <button class="btn next" onclick="next()">Next ➜</button>
+  </section>
+
+  <!-- 4. Flirty question 2 -->
+  <section class="screen" data-step>
+    <div class="teddy"></div>
+    <h1>Be honest…</h1>
+    <p>Who's your favourite person in the whole world? 🌍</p>
+    <div class="row">
+      <button class="btn" onclick="answer(this,'Correct answer! You win a lifetime supply of me 🎁')">You, obviously 😌</button>
+      <button class="btn alt" onclick="answer(this,'Hmm, I\'ll pretend I read \'you\' 😏💕')">Still deciding 🤔</button>
+    </div>
+    <p class="reply"></p>
+    <button class="btn next" onclick="next()">Next ➜</button>
+  </section>
+
+  <!-- 5. Love meter -->
+  <section class="screen" data-step>
+    <h1>How much do you still love me?</h1>
+    <p class="hint">Slide it, be honest 👀</p>
+    <div class="meter" id="meter">🙂</div>
+    <div class="meter-label" id="meterLabel">50%</div>
+    <input type="range" id="slider" min="0" max="100" value="50">
+    <button class="btn next" id="meterNext" onclick="next()">Next ➜</button>
+  </section>
+
+  <!-- 6. Will you forgive me? -->
+  <section class="screen" data-step>
+    <div class="teddy"></div>
     <h1>Will you forgive me?</h1>
-    <p id="noMsg"></p>
+    <p class="reply" id="noMsg"></p>
     <div class="choices" id="choices">
-      <button class="btn" id="yesBtn" onclick="yes()">Yes 💖</button>
-      <button class="btn" id="noBtn">No 😢</button>
+      <button class="btn" id="yesBtn" onclick="forgiven()">Yes 💖</button>
+      <button class="btn alt" id="noBtn">No 😢</button>
     </div>
   </section>
 
-  <!-- Screen 4: celebration -->
-  <section class="screen" id="s4">
-    <div class="pulse">💖</div>
-    <h1>Yaaay!</h1>
-    <p>Thank you for forgiving me. I promise to make it up to you.</p>
-    <p>I love you so, so much. 🥰</p>
-    <p class="hint">Hugs and kisses are now due. Please collect in person. 🤗💋</p>
+  <!-- 7. Date pick -->
+  <section class="screen" data-step>
+    <div class="teddy dance"></div>
+    <h1>Yaaay! You forgave me!</h1>
+    <p>Now let me make it up to you. Pick our date, my treat 😉</p>
+    <div class="grid">
+      <button class="opt" onclick="pick(this,'Pizza night 🍕')"><span class="e">🍕</span>Pizza night</button>
+      <button class="opt" onclick="pick(this,'Ice cream date 🍦')"><span class="e">🍦</span>Ice cream</button>
+      <button class="opt" onclick="pick(this,'Movie + cuddles 🎬')"><span class="e">🎬</span>Movie + cuddles</button>
+      <button class="opt" onclick="pick(this,'All of them 😏')"><span class="e">✨</span>All of them</button>
+    </div>
+    <button class="btn next" onclick="next(); celebrate();">Seal it with a kiss 💋</button>
+  </section>
+
+  <!-- 8. Final -->
+  <section class="screen" data-step>
+    <div class="teddy dance"></div>
+    <h1>I love you, Maya 💖</h1>
+    <p>Thank you for being patient with me. I'm so lucky it's you.</p>
+    <div class="ticket">🎟️ Official date ticket<br><span id="ticketText">Pizza night 🍕</span><small>Valid forever · Hugs included · No refunds</small></div>
+    <p class="hint">Tap anywhere for kisses 😘</p>
   </section>
 </main>
 
 <script>
+  // build teddies from one template
+  const teddyHTML = '<div class="ear l"></div><div class="ear r"></div><div class="head"><div class="eye l"></div><div class="eye r"></div><div class="blush l"></div><div class="blush r"></div><div class="tear"></div><div class="muzzle"><div class="nose"></div><div class="mouth"></div></div></div><div class="body"><div class="belly"></div></div><div class="arm l"></div><div class="arm r"></div><div class="foot l"></div><div class="foot r"></div><div class="heart">❤️</div>';
+  document.querySelectorAll('.teddy').forEach(t => t.innerHTML = teddyHTML);
+
   // floating hearts background
-  const icons = ['💗','💕','💖','🌸','💞','✨'];
+  const icons = ['💗','💕','💖','🌸','💞','✨','🌷'];
   function spawnHeart() {
     const h = document.createElement('span');
     h.className = 'float-heart';
@@ -126,50 +241,111 @@
   }
   setInterval(spawnHeart, 450);
 
-  function go(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+  // steps + progress dots
+  const steps = [...document.querySelectorAll('[data-step]')];
+  const prog = document.getElementById('progress');
+  steps.forEach(() => prog.appendChild(document.createElement('span')));
+  let cur = 0;
+  function show(i) {
+    steps.forEach(s => s.classList.remove('active'));
+    steps[i].classList.add('active');
+    [...prog.children].forEach((d, j) => d.classList.toggle('on', j === i));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function next() { if (cur < steps.length - 1) show(++cur); }
+  show(0);
+
+  // question answers
+  function answer(btn, text) {
+    const s = btn.closest('.screen');
+    s.querySelector('.reply').textContent = text;
+    s.querySelector('.next').classList.add('show');
+    burst(btn, 8);
   }
 
-  // the runaway "No" button
+  // love meter
+  const slider = document.getElementById('slider');
+  const meter = document.getElementById('meter');
+  const meterLabel = document.getElementById('meterLabel');
+  slider.addEventListener('input', () => {
+    const v = +slider.value;
+    let e, t;
+    if (v < 20) { e = '😭'; t = v + '%?! The teddy fainted 🧸💤'; }
+    else if (v < 50) { e = '🥺'; t = v + '%… I\'ll work hard for more'; }
+    else if (v < 80) { e = '😊'; t = v + '%, getting warmer 🔥'; }
+    else if (v < 100) { e = '😍'; t = v + '%! My heart is melting'; }
+    else { e = '💖'; t = '100%! Okay now I\'m blushing 🙈'; }
+    meter.textContent = e;
+    meter.style.transform = 'scale(' + (1 + v / 200) + ')';
+    meterLabel.textContent = t;
+    document.getElementById('meterNext').classList.add('show');
+  });
+
+  // runaway "No"
   const noBtn = document.getElementById('noBtn');
   const yesBtn = document.getElementById('yesBtn');
   const noMsg = document.getElementById('noMsg');
-  const pleas = ['Are you sure? 🥺', 'Pleaaase? 🙏', 'Think again… 💭', 'I\'ll buy you snacks! 🍫',
-                 'Pretty please? 🌹', 'My heart is breaking 💔', 'Just press Yes 😌', 'The No button is broken 😇'];
+  const pleas = ['Are you sure? 🥺', 'Pleaaase? 🙏', 'Think again, cutie 💭', 'I\'ll buy you snacks! 🍫',
+                 'I\'ll give you a back massage 💆‍♀️', 'The teddy is begging too 🧸', 'Just press Yes 😌', 'Oops, the No button broke 😇'];
   let tries = 0;
   function dodge(e) {
     if (e) e.preventDefault();
     tries++;
     noMsg.textContent = pleas[(tries - 1) % pleas.length];
     const box = document.getElementById('choices').getBoundingClientRect();
-    const maxX = box.width - noBtn.offsetWidth;
-    const maxY = box.height - noBtn.offsetHeight;
     noBtn.style.transform = 'none';
-    noBtn.style.left = Math.max(0, Math.random()*maxX) + 'px';
-    noBtn.style.top = Math.max(0, Math.random()*maxY) + 'px';
-    const scale = Math.min(1 + tries*0.12, 1.9);
-    yesBtn.style.transform = `translateX(-110%) scale(${scale})`;
+    noBtn.style.left = Math.max(0, Math.random() * (box.width - noBtn.offsetWidth)) + 'px';
+    noBtn.style.top = Math.max(0, Math.random() * (box.height - noBtn.offsetHeight)) + 'px';
+    yesBtn.style.transform = 'translateX(-110%) scale(' + Math.min(1 + tries * 0.12, 1.9) + ')';
     if (tries >= 8) noBtn.style.display = 'none';
   }
   noBtn.addEventListener('mouseenter', dodge);
   noBtn.addEventListener('touchstart', dodge, { passive: false });
   noBtn.addEventListener('click', dodge);
 
-  function yes() {
-    go('s4');
-    const bits = ['💖','💕','🎉','🌸','✨','💗','🥰','🎊'];
-    for (let i = 0; i < 90; i++) {
+  function forgiven() { next(); confetti(60); }
+
+  // date pick
+  function pick(btn, text) {
+    document.querySelectorAll('.opt').forEach(o => o.classList.remove('picked'));
+    btn.classList.add('picked');
+    document.getElementById('ticketText').textContent = text;
+    btn.closest('.screen').querySelector('.next').classList.add('show');
+  }
+
+  // effects
+  function confetti(n) {
+    const bits = ['💖','💕','🎉','🌸','✨','💗','🥰','🎊','🌹','🧸'];
+    for (let i = 0; i < n; i++) {
       setTimeout(() => {
         const c = document.createElement('span');
         c.className = 'confetti';
-        c.textContent = bits[Math.floor(Math.random()*bits.length)];
-        c.style.left = Math.random()*100 + 'vw';
-        c.style.animationDuration = (2.5 + Math.random()*2.5) + 's';
+        c.textContent = bits[Math.floor(Math.random() * bits.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
         document.body.appendChild(c);
         setTimeout(() => c.remove(), 5200);
       }, i * 40);
     }
+  }
+  function burst(el, n) {
+    const r = el.getBoundingClientRect();
+    for (let i = 0; i < n; i++) kissAt(r.left + r.width / 2 + (Math.random() - .5) * 80, r.top + (Math.random() - .5) * 40, '💕');
+  }
+  function kissAt(x, y, ch) {
+    const k = document.createElement('span');
+    k.className = 'kiss';
+    k.textContent = ch || (Math.random() < .5 ? '💋' : '😘');
+    k.style.left = (x - 14) + 'px'; k.style.top = (y - 14) + 'px';
+    document.body.appendChild(k);
+    setTimeout(() => k.remove(), 1000);
+  }
+  let celebrated = false;
+  function celebrate() {
+    confetti(100);
+    if (celebrated) return;
+    celebrated = true;
+    document.addEventListener('click', e => { if (cur === steps.length - 1) kissAt(e.clientX, e.clientY); });
   }
 </script>
 </body>
